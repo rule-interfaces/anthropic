@@ -44,7 +44,7 @@ extension Anthropic.API.Test.Unit {
 }
 
 extension Anthropic.API.Test.Integration {
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `the root built over the served fake answers each call as the implementation does`() async throws {
         let anthropic = Anthropic.API(sending: Anthropic.API.served(.holding(["trig_01ABC"])))
 
@@ -55,7 +55,7 @@ extension Anthropic.API.Test.Integration {
         }
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `a text over 65536 characters is refused, and one of exactly 65536 is fired`() async throws {
         let anthropic = Anthropic.API(sending: Anthropic.API.served(.holding(["trig_01ABC"])))
 
@@ -65,7 +65,7 @@ extension Anthropic.API.Test.Integration {
         _ = try await anthropic.routines.fire(id: "trig_01ABC", .init(text: String(repeating: "a", count: 65_536)))
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `a limit, a failing service and a refusal reach the caller as the service sent them`() async {
         for failure: Anthropic.Failure in [.limited(after: 120), .limited(after: nil), .unavailable(.serviceUnavailable), .refused(.init(type: "authentication_error"), .unauthorized)] {
             let anthropic = Anthropic.API(sending: Anthropic.API.served(Anthropic.API(routines: .refusing(failure))))
@@ -73,13 +73,13 @@ extension Anthropic.API.Test.Integration {
         }
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `a success without a session is unreadable`() async {
         let anthropic = Anthropic.API(sending: { _ in .init(status: .ok, headers: [], content: [Byte](utf8: "{}")) })
         await #expect(throws: Anthropic.Failure.unreadable) { try await anthropic.routines.fire(id: "trig_01ABC", .init(text: "1")) }
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `a call sent through the answer equals the implementation called directly`() async {
         let anthropic = Anthropic.API.holding(["trig_01ABC"])
         let routines = Interface.Path<Anthropic.API, Anthropic.API>.root.appending(Anthropic.API.Structure.routines.self)
@@ -88,7 +88,7 @@ extension Anthropic.API.Test.Integration {
         #expect(await Anthropic.API.Laws.answers(Anthropic.Routines.Fire.self, .init(id: "trig_0", .init(text: "1")), at: routines, as: anthropic))
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `the recording double of the root records each call as the root's call`() async throws {
         let recording = Interface.Recording<Anthropic.API.Call>()
         let anthropic = Anthropic.API(answering: Interface.Recorded(Anthropic.API.holding(["trig_01ABC"]), in: recording))

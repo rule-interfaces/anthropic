@@ -21,7 +21,7 @@
     }
 
     extension Anthropic.Routine.Test.Integration {
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `the client sends each fire to the origin with the token, the version and the beta`() async throws {
             let asked = Mutex<[HTTP.Router.Request]>([])
             let fake = Anthropic.API.served(.holding(["trig_01ABC"]))
