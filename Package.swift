@@ -55,11 +55,11 @@ let package = Package(
             name: "Anthropic HTTP Client",
             dependencies: [
                 .target(name: "Anthropic"),
-                .product(name: "HTTP", package: "http"),
-                .product(name: "HTTP Client", package: "http-client"),
-                .product(name: "HTTP Client Interface", package: "http-client"),
-                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
-                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "HTTP", package: "http", condition: .when(traits: ["HTTPClient"])),
+                .product(name: "HTTP Client", package: "http-client", condition: .when(traits: ["HTTPClient"])),
+                .product(name: "HTTP Client Interface", package: "http-client", condition: .when(traits: ["HTTPClient"])),
+                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986", condition: .when(traits: ["HTTPClient"])),
+                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110", condition: .when(traits: ["HTTPClient"])),
             ]
         ),
         .target(
