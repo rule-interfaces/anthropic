@@ -23,6 +23,7 @@
     extension Anthropic.Routine.Test.Integration {
         @Test(.timeLimit(.minutes(1)))
         func `the client sends each fire to the origin with the token, the version and the beta`() async throws {
+            // SAFETY: a Mutex, not an actor: it guards only short appends and reads of this record, none across an await; no atomic holds a collection.
             let asked = Mutex<[HTTP.Router.Request]>([])
             let fake = Anthropic.API.served(.holding(["trig_01ABC"]))
             let network = HTTP.Client.answered { request in
