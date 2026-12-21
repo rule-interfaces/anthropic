@@ -8,9 +8,9 @@
     extension Anthropic {
         public static var origin: IETF.RFC.`3986`.URI { IETF.RFC.`3986`.URI(unchecked: "https://api.anthropic.com") }
 
-        static var version: String { "2023-06-01" }
+        static var version: IETF.RFC.`9110`.Field.Value { .init(unchecked: "2023-06-01") }
 
-        static var beta: String { "experimental-cc-routine-2026-04-01" }
+        static var beta: IETF.RFC.`9110`.Field.Value { .init(unchecked: "experimental-cc-routine-2026-04-01") }
 
         public static func client(
             token: String,
@@ -20,8 +20,8 @@
             try client
                 .origin(origin)
                 .bearer(token)
-                .header(IETF.RFC.`9110`.Field(name: .init(unchecked: "anthropic-version"), value: try .init(version)))
-                .header(IETF.RFC.`9110`.Field(name: .init(unchecked: "anthropic-beta"), value: try .init(beta)))
+                .header(IETF.RFC.`9110`.Field(name: .init(unchecked: "anthropic-version"), value: version))
+                .header(IETF.RFC.`9110`.Field(name: .init(unchecked: "anthropic-beta"), value: beta))
         }
     }
 #endif
