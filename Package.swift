@@ -57,7 +57,6 @@ let package = Package(
                 .target(name: "Anthropic"),
                 .product(name: "HTTP", package: "http", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "HTTP Client", package: "http-client", condition: .when(traits: ["HTTPClient"])),
-                .product(name: "HTTP Client Interface", package: "http-client", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110", condition: .when(traits: ["HTTPClient"])),
             ]
@@ -65,8 +64,7 @@ let package = Package(
         .target(
             name: "Anthropic Test Support",
             dependencies: [
-                .target(name: "Anthropic"),
-                .product(name: "Interface Test Support", package: "interface"),
+                .target(name: "Anthropic")
             ]
         ),
         .testTarget(
