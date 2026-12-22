@@ -1,7 +1,7 @@
 public import IETF_RFC_9110
 
 extension Anthropic {
-    @frozen public enum Failure: Swift.Error, Hashable, Sendable {
+    @frozen public enum Failure: Swift.Error, Hashable {
         case refused(Anthropic.Error?, IETF.RFC.`9110`.Status)
         case limited(after: Int?)
         case unavailable(IETF.RFC.`9110`.Status)

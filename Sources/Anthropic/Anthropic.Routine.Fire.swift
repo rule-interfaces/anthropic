@@ -3,7 +3,7 @@ public import JSON_Macros
 
 extension Anthropic.Routine {
     @Coded
-    @frozen public struct Fire: JSON.Coded, Hashable, Sendable {
+    @frozen public struct Fire: JSON.Coded, Hashable {
         public var text: String
 
         public init(text: String) {

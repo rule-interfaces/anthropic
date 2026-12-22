@@ -6,7 +6,7 @@ public import IETF_RFC_9110
 import JSON
 
 extension Anthropic.Failure {
-    @frozen public struct Refusal: Sendable {
+    @frozen public struct Refusal {
         public init() {}
     }
 }
@@ -82,3 +82,6 @@ extension Anthropic.Failure.Refusal: Coding {
         buffer.content = text.map(Byte.init(bitPattern:))
     }
 }
+
+extension Anthropic.Failure.Refusal: Swift.Equatable {}
+extension Anthropic.Failure.Refusal: Swift.Hashable {}

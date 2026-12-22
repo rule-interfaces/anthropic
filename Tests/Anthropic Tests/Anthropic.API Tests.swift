@@ -98,3 +98,19 @@ extension Anthropic.API.Test.Integration {
         #expect(recording.calls == [.routines(.fire(id: "trig_01ABC", .init(text: "645")))])
     }
 }
+
+extension Anthropic.API.Test.Integration {
+    @Test(.timeLimit(.minutes(1)))
+    func `a call that gets no answer is unreachable`() async {
+        struct Lost: Swift.Error {}
+        let anthropic = Anthropic.API(sending: { _ throws(Lost) in throw Lost() })
+        await #expect(throws: Anthropic.Failure.unreachable) { try await anthropic.routines.fire(id: "trig_01ABC", .init(text: "1")) }
+    }
+}
+
+extension Anthropic.API.Test.Unit {
+    @Test
+    func `a refusal without an error body is described by its status`() {
+        #expect(Anthropic.Failure.refused(nil, .unauthorized).description == "refused with 401")
+    }
+}

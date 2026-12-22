@@ -4,7 +4,7 @@ public import JSON_Macros
 
 extension Anthropic.Routine {
     @Coded(nulls: .omitted)
-    @frozen public struct Fired: JSON.Coded, Hashable, Sendable {
+    @frozen public struct Fired: JSON.Coded, Hashable {
         @Named("claude_code_session_id")
         public var session: String
         @Named("claude_code_session_url")
