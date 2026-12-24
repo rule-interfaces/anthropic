@@ -150,6 +150,14 @@ struct `Anthropic.Hook.Input Tests` {
         #expect(throws: Anthropic.Hook.Input.Error.object) { try Anthropic.Hook.Input(text) }
     }
 
+    @Test
+    func `a payload nested to the depth bound is read`() throws {
+        let open = String(repeating: "[", count: 63)
+        let close = String(repeating: "]", count: 63)
+        let input = try Anthropic.Hook.Input(#"{"hook_event_name": "Stop", "deep": \#(open)\#(close)}"#)
+        #expect(input.event == .other("Stop"))
+    }
+
     @Test(arguments: ["", "{", "not json", "{}}", String(repeating: "[", count: 100_000)])
     func `a payload that is no JSON is refused`(text: String) {
         #expect {

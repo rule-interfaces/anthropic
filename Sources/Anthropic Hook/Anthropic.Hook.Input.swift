@@ -1,3 +1,5 @@
+public import Cardinal
+
 extension Anthropic.Hook {
     public struct Input: Hashable {
         public let members: JSON
@@ -12,10 +14,12 @@ extension Anthropic.Hook {
 }
 
 extension Anthropic.Hook.Input {
+    public static var depth: Cardinal { 64 }
+
     public init(_ text: Swift.String) throws(Error) {
         let members: JSON
-        do throws(JSON.Error) {
-            members = try JSON.parse(text)
+        do throws(IETF.RFC.`8259`.Error) {
+            members = JSON(try JSON.Decode.parse(text, depth: Self.depth))
         } catch {
             throw .syntax(error)
         }
