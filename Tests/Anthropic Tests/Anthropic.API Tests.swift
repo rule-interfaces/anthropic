@@ -73,6 +73,25 @@ extension Anthropic.API.Test.Integration {
         }
     }
 
+    @Test(
+        .timeLimit(.minutes(1)),
+        arguments: [
+            ("120", nil, 120),
+            ("86400", nil, 3600),
+            ("-5", nil, nil),
+            ("Thu, 10 Dec 2026 21:00:30 GMT", "Thu, 10 Dec 2026 21:00:00 GMT", 30),
+            ("Thu, 10 Dec 2026 23:00:00 GMT", "Thu, 10 Dec 2026 21:00:00 GMT", 3600),
+            ("Thu, 10 Dec 2026 21:00:30 GMT", nil, nil),
+        ] as [(String, String?, Int?)]
+    )
+    func `a reached limit carries the asked wait in seconds, at most an hour`(asked: String, date: String?, after: Int?) async {
+        var fields: IETF.RFC.`9110`.Message.Headers = [HTTP.Field(name: .retryAfter, value: .init(unchecked: asked))]
+        if let date { fields.append(HTTP.Field(name: .date, value: .init(unchecked: date))) }
+        let headers = fields
+        let anthropic = Anthropic.API(sending: { _ in .init(status: .init(429), headers: headers, content: nil) })
+        await #expect(throws: Anthropic.Failure.limited(after: after)) { try await anthropic.routines.fire(id: "trig_01ABC", .init(text: "1")) }
+    }
+
     @Test(.timeLimit(.minutes(1)))
     func `a success without a session is unreadable`() async {
         let anthropic = Anthropic.API(sending: { _ in .init(status: .ok, headers: [], content: [Byte](utf8: "{}")) })

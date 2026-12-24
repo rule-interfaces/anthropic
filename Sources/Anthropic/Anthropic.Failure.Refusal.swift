@@ -11,10 +11,6 @@ extension Anthropic.Failure {
     }
 }
 
-extension Anthropic.Failure.Refusal {
-    static var retry: IETF.RFC.`9110`.Field.Name { .init(unchecked: "Retry-After") }
-}
-
 extension Anthropic.Failure.Refusal: Coding {
     public typealias Input = HTTP.Router.Response
 
@@ -36,7 +32,8 @@ extension Anthropic.Failure.Refusal: Coding {
         }
         input.content = nil
         if input.status.code == 429 {
-            return .limited(after: input.headers[Self.retry].first.flatMap { Int($0.text) })
+            let wait = IETF.RFC.`9110`.Retry.wait(in: input.headers)
+            return .limited(after: wait.map { Int(min($0.components.seconds, 3600)) })
         }
         if input.status.isServerError {
             return .unavailable(input.status)
@@ -55,7 +52,7 @@ extension Anthropic.Failure.Refusal: Coding {
         case .limited(let after):
             buffer.status = .init(429)
             if let after {
-                buffer.headers.append(HTTP.Field(name: Self.retry, value: .init(unchecked: "\(after)")))
+                buffer.headers.append(HTTP.Field(name: .retryAfter, value: .init(unchecked: "\(after)")))
             }
             error = Anthropic.Error(type: "rate_limit_error")
 
