@@ -1,5 +1,5 @@
 #if HTTPClient
-    import Anthropic
+    import Anthropic_API
     import Anthropic_HTTP_Client
     import Anthropic_Test_Support
     import HTTP

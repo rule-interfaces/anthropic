@@ -1,4 +1,4 @@
-public import Anthropic
+public import Anthropic_API
 
 extension Anthropic.API {
     public static func holding(_ routines: [Anthropic.Routine.ID]) -> Self {

@@ -13,6 +13,8 @@ let package = Package(
     ],
     products: [
         .library(name: "Anthropic", targets: ["Anthropic"]),
+        .library(name: "Anthropic API", targets: ["Anthropic API"]),
+        .library(name: "Anthropic Hook", targets: ["Anthropic Hook"]),
         .library(name: "Anthropic HTTP Client", targets: ["Anthropic HTTP Client"]),
         .library(name: "Anthropic Test Support", targets: ["Anthropic Test Support"]),
     ],
@@ -31,14 +33,19 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/json", branch: "main", traits: ["Macros"]),
         .package(url: "https://github.com/rule-codes/coder", branch: "main", traits: ["Macros", "Syntax"]),
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
+        .package(url: "https://github.com/rule-codes/path", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-6750", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-9110", branch: "main"),
     ],
     targets: [
         .target(
-            name: "Anthropic",
+            name: "Anthropic"
+        ),
+        .target(
+            name: "Anthropic API",
             dependencies: [
+                .target(name: "Anthropic"),
                 .product(name: "Interface", package: "interface"),
                 .product(name: "HTTP", package: "http"),
                 .product(name: "HTTP Router", package: "http-router"),
@@ -53,9 +60,17 @@ let package = Package(
             ]
         ),
         .target(
-            name: "Anthropic HTTP Client",
+            name: "Anthropic Hook",
             dependencies: [
                 .target(name: "Anthropic"),
+                .product(name: "JSON", package: "json"),
+                .product(name: "Path", package: "path"),
+            ]
+        ),
+        .target(
+            name: "Anthropic HTTP Client",
+            dependencies: [
+                .target(name: "Anthropic API"),
                 .product(name: "HTTP", package: "http", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "HTTP Client", package: "http-client", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986", condition: .when(traits: ["HTTPClient"])),
@@ -66,13 +81,13 @@ let package = Package(
         .target(
             name: "Anthropic Test Support",
             dependencies: [
-                .target(name: "Anthropic")
+                .target(name: "Anthropic API")
             ]
         ),
         .testTarget(
-            name: "Anthropic Tests",
+            name: "Anthropic API Tests",
             dependencies: [
-                .target(name: "Anthropic"),
+                .target(name: "Anthropic API"),
                 .target(name: "Anthropic HTTP Client"),
                 .target(name: "Anthropic Test Support"),
                 .product(name: "Interface", package: "interface"),
@@ -85,6 +100,12 @@ let package = Package(
                 .product(name: "Byte", package: "byte"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
+            ]
+        ),
+        .testTarget(
+            name: "Anthropic Hook Tests",
+            dependencies: [
+                .target(name: "Anthropic Hook")
             ]
         ),
     ],

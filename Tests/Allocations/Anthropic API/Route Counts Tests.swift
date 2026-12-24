@@ -1,5 +1,5 @@
 #if (os(macOS) || os(Linux)) && !DEBUG
-    import Anthropic
+    import Anthropic_API
     import Benchmark
     import Testing
 

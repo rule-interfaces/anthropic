@@ -1,5 +1,5 @@
 #if HTTPClient
-    public import Anthropic
+    public import Anthropic_API
     public import HTTP
     public import HTTP_Client
     public import IETF_RFC_3986

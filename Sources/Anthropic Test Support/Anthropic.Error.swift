@@ -1,4 +1,4 @@
-public import Anthropic
+public import Anthropic_API
 
 extension Anthropic.Error {
     public static func missing(_ id: Anthropic.Routine.ID) -> Self {
