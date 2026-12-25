@@ -33,6 +33,7 @@
             let anthropic = Anthropic.API(over: try Anthropic.client(token: "secret-token", over: network))
 
             #expect(try await anthropic.routines.fire(id: "trig_01ABC", .init(text: "645")).session == "session_645")
+            #expect(try await anthropic.routines.fire(id: "trig_01ABC", .init(text: "645\nmore")).session == "session_645")
             let request = try #require(asked.withLock { $0.first })
             #expect(request.target.reference == "https://api.anthropic.com/v1/claude_code/routines/trig_01ABC/fire")
             #expect(request.headers[.authorization].first?.text == "Bearer secret-token")

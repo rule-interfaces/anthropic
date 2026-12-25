@@ -9,7 +9,7 @@ extension Anthropic.Routines {
             guard input.fire.text.count <= Anthropic.Routine.Fire.limit else {
                 throw .refused(.long, .badRequest)
             }
-            let session = "session_\(input.fire.text.prefix(32))"
+            let session = "session_\(input.fire.text.prefix { !$0.isNewline }.prefix(32))"
             return Anthropic.Routine.Fired(session: session, address: "https://claude.ai/code/\(session)")
         })
     }
