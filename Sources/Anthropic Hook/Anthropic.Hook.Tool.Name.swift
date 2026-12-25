@@ -1,5 +1,5 @@
 extension Anthropic.Hook.Tool {
-    @frozen public struct Name: RawRepresentable, Hashable, Sendable {
+    @frozen public struct Name: RawRepresentable, Hashable {
         public let rawValue: Swift.String
 
         public init(rawValue: Swift.String) {

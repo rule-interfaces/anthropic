@@ -1,5 +1,5 @@
 extension Anthropic.Hook {
-    @frozen public struct Output: Hashable, Sendable {
+    @frozen public struct Output: Hashable {
         public var message: Swift.String?
         public var specific: Specific?
 

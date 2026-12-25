@@ -54,3 +54,5 @@ extension Anthropic.Hook.Input {
         )
     }
 }
+
+extension Anthropic.Hook.Input: Swift.Sendable {}

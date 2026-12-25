@@ -1,5 +1,5 @@
 extension Anthropic.Hook.Tool.Edit {
-    @frozen public struct Change: Hashable, Sendable {
+    @frozen public struct Change: Hashable {
         public var old: Swift.String
         public var new: Swift.String
 

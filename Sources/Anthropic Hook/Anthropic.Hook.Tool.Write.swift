@@ -1,5 +1,5 @@
 extension Anthropic.Hook.Tool {
-    @frozen public struct Write: Hashable, Sendable {
+    @frozen public struct Write: Hashable {
         public var path: Path
         public var content: Swift.String
 

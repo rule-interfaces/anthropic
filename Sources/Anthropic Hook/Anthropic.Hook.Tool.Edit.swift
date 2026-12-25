@@ -1,5 +1,5 @@
 extension Anthropic.Hook.Tool {
-    @frozen public struct Edit: Hashable, Sendable {
+    @frozen public struct Edit: Hashable {
         public var path: Path
         public var change: Change
 

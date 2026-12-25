@@ -1,5 +1,5 @@
 extension Anthropic.Hook.Permission {
-    @frozen public struct Mode: RawRepresentable, Hashable, Sendable {
+    @frozen public struct Mode: RawRepresentable, Hashable {
         public let rawValue: Swift.String
 
         public init(rawValue: Swift.String) {

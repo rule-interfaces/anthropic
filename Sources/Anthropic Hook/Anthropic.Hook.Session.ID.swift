@@ -1,5 +1,5 @@
 extension Anthropic.Hook.Session {
-    @frozen public struct ID: RawRepresentable, Hashable, Sendable {
+    @frozen public struct ID: RawRepresentable, Hashable {
         public let rawValue: Swift.String
 
         public init(rawValue: Swift.String) {

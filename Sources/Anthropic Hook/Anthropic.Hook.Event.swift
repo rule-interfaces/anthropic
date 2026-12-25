@@ -51,3 +51,5 @@ extension Anthropic.Hook.Event {
         }
     }
 }
+
+extension Anthropic.Hook.Event: Swift.Sendable {}

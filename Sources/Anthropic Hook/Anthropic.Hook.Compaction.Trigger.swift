@@ -1,5 +1,5 @@
 extension Anthropic.Hook.Compaction {
-    @frozen public struct Trigger: RawRepresentable, Hashable, Sendable {
+    @frozen public struct Trigger: RawRepresentable, Hashable {
         public let rawValue: Swift.String
 
         public init(rawValue: Swift.String) {

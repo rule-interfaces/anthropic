@@ -1,5 +1,5 @@
 extension Anthropic.Hook {
-    @frozen public struct Agent: Hashable, Sendable {
+    @frozen public struct Agent: Hashable {
         public var id: ID?
         public var kind: Kind?
 

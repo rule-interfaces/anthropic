@@ -1,5 +1,5 @@
 extension Anthropic.Hook.Output {
-    @frozen public enum Specific: Hashable, Sendable {
+    @frozen public enum Specific: Hashable {
         case preToolUse(Anthropic.Hook.Permission?, context: Swift.String? = nil)
         case postToolUse(context: Swift.String)
         case sessionStart(context: Swift.String)

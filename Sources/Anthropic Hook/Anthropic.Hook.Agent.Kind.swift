@@ -1,5 +1,5 @@
 extension Anthropic.Hook.Agent {
-    @frozen public struct Kind: RawRepresentable, Hashable, Sendable {
+    @frozen public struct Kind: RawRepresentable, Hashable {
         public let rawValue: Swift.String
 
         public init(rawValue: Swift.String) {

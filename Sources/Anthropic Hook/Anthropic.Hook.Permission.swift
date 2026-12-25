@@ -1,5 +1,5 @@
 extension Anthropic.Hook {
-    @frozen public struct Permission: Hashable, Sendable {
+    @frozen public struct Permission: Hashable {
         public var decision: Decision
         public var reason: Swift.String?
 

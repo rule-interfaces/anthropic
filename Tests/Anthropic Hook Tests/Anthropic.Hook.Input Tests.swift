@@ -181,4 +181,57 @@ struct `Anthropic.Hook.Input Tests` {
     func `a payload without a member its event needs is refused`(text: String, member: String) {
         #expect(throws: Anthropic.Hook.Input.Error.missing(member)) { try Anthropic.Hook.Input(text) }
     }
+
+    @Test(
+        arguments: [
+            ("plan", Anthropic.Hook.Permission.Mode.plan),
+            ("acceptEdits", .acceptEdits),
+            ("auto", .auto),
+            ("dontAsk", .dontAsk),
+            ("bypassPermissions", .bypassPermissions),
+        ]
+    )
+    func `a documented permission mode is read and written as its text`(
+        text: String,
+        mode: Anthropic.Hook.Permission.Mode
+    ) throws {
+        let input = try Anthropic.Hook.Input(#"{"hook_event_name": "Stop", "permission_mode": "\#(text)"}"#)
+        #expect(input.mode == mode)
+        #expect(input.mode?.rawValue == text)
+    }
+
+    @Test(
+        arguments: [
+            ("startup", Anthropic.Hook.Session.Source.startup),
+            ("clear", .clear),
+            ("compact", .compact),
+            ("fork", .fork),
+        ]
+    )
+    func `a documented session source is read and written as its text`(
+        text: String,
+        source: Anthropic.Hook.Session.Source
+    ) throws {
+        let input = try Anthropic.Hook.Input(#"{"hook_event_name": "SessionStart", "source": "\#(text)"}"#)
+        guard case .sessionStart(let read) = input.event else {
+            Issue.record("expected a session start")
+            return
+        }
+        #expect(read == source)
+        #expect(read.rawValue == text)
+    }
+
+    @Test(arguments: [("auto", Anthropic.Hook.Compaction.Trigger.auto)])
+    func `a documented compaction trigger is read and written as its text`(
+        text: String,
+        trigger: Anthropic.Hook.Compaction.Trigger
+    ) throws {
+        let input = try Anthropic.Hook.Input(#"{"hook_event_name": "PostCompact", "trigger": "\#(text)"}"#)
+        guard case .postCompact(let compaction) = input.event else {
+            Issue.record("expected a finished compaction")
+            return
+        }
+        #expect(compaction.trigger == trigger)
+        #expect(compaction.trigger.rawValue == text)
+    }
 }
